@@ -84,17 +84,18 @@
 <script>
 // ====== データ ======
 const lessons = [
-  { id: 'l1', title: '２．モデル化とシミュレーション（カード１枚収集の場合）',
-    code: `import numpy as np\nshurui, kakaku = 100, 10\nkaisu, nyushu = 0, 0\nwhile nyushu == 0:\n    x = np.random.randint(shurui)\n    kaisu = kaisu + 1\n    if x == 0:\n        nyushu = 1\nprint(kaisu * kakaku, "円")` },
-  { id: 'l2', title: '２．モデル化とシミュレーション（カード１枚収集の場合）（見直し）',
-    code: `import numpy as np\nimport matplotlib.pyplot as plt\nsim_kaisu = 10000\nKingaku = []\nshurui, kakaku = 100, 10\n\ndef hit_card(s):\n    kaisu, nyushu = 0, 0\n    while nyushu == 0:\n        x = np.random.randint(s)\n        kaisu = kaisu + 1\n        if x == 0:\n            nyushu = 1\n    return kaisu\n\nfor i in range(sim_kaisu):\n    tmp = hit_card(shurui) * kakaku\n    Kingaku.append(tmp)\n\nprint("Average = ", sum(Kingaku) / sim_kaisu, "円")\nplt.hist(Kingaku, bins=50)\nplt.title("Card Collection Problem ")\nplt.xlabel("Amount of Payment (Yen)")\nplt.ylabel("Degree")\nplt.show()` },
-  { id: 'l3', title: '３．モデル化とシミュレーション（全種収集の場合）',
-    code: `import numpy as np\nshurui ,kakaku = 100, 10\nkaisu = 0\nNyushu = [0] * shurui\n\nwhile sum(Nyushu) < shurui:\n    x = np.random.randint(shurui)\n    Nyushu[x] = 1\n    kaisu = kaisu + 1\nprint(kaisu * kakaku, "円")` },
-  { id: 'l4', title: '３．モデル化とシミュレーション（全種収集の場合）（見直し）',
-    code: `import numpy as np\nimport matplotlib.pyplot as plt\nsim_kaisu = 10000\nKingaku = []\nshurui, kakaku = 100, 10\n\ndef all_card(s):\n    kaisu = 0\n    N = [0] * s\n    while sum(N) < s:\n        x = np.random.randint(s)\n        kaisu = kaisu + 1\n        N[x] = 1\n    return kaisu\n\nfor i in range(sim_kaisu):\n    tmp = all_card(shurui) * kakaku\n    Kingaku.append(tmp)\n\nprint("Average = ", sum(Kingaku) / sim_kaisu, "円")\nplt.hist(Kingaku, bins = 50)\nplt.title("Card Collection Problem Simulation")\nplt.xlabel("Amount of Payment (Yen)")\nplt.ylabel("Degree")\nplt.show()` },
-  { id: 'l5', title: '３．モデル化とシミュレーション（全種収集の場合）【問題１】（解答例）',
-    code: `import numpy as np\nshurui, kakaku = 100, 10\nkaisu = 0\nNyushu = [0] * 5\n\nwhile sum(Nyushu) < 5:\n    x = np.random.randint(shurui)\n    if x < 5:\n        Nyushu[x] = 1\n    kaisu = kaisu + 1\nprint(kaisu * kakaku, "円")` }
+  {
+    id: 'l1',
+    title: '２．モデル化とシミュレーション（乗車待ちのようす）',
+    code: `import matplotlib.pyplot as plt\nimport numpy as np\nsim_kaisu = 500\nkankaku ,jousha = 120, 60\ntouchaku ,kaishi, kanryo = 0, 0, 0\nMachi = []\nfor i in range(sim_kaisu):\n    tmp = int(kankaku * np.random.random())\n    touchaku = touchaku + tmp\n    if touchaku >= kanryo:\n        kaishi = touchaku\n    else:\n        kaishi = kanryo\n    Machi.append(kaishi - touchaku)\n    kanryo = kaishi + jousha\nplt.hist(Machi, bins = 20)\nplt.title(\"Queing Problem Simulation\")\nplt.xlabel(\"Waiting Time(s)\")\nplt.ylabel(\"Degree\")\nplt.show()`
+  },
+  {
+    id: 'l2',
+    title: '２．モデル化とシミュレーション（乗車待ちのようす）（見直し）',
+    code: `import matplotlib.pyplot as plt\nimport numpy as np\nfrom collections import deque\nsim_kaisu = 500\nkankaku ,jousha = 120, 60\ntouchaku ,kaishi, kanryo = 0, 0, 0\nMachi = []\nNoriba = deque([0, 0])\nfor i in range(sim_kaisu):\n    tmp = int(kankaku * np.random.random())\n    touchaku = touchaku + tmp\n    kanryo = Noriba.popleft()\n    if touchaku >= kanryo:\n        kaishi = touchaku\n    else:\n        kaishi = kanryo\n    Machi.append(kaishi - touchaku)\n    Noriba.append(kaishi + jousha)\nplt.hist(Machi, bins=20)\nplt.title(\"Queing Problem Simulation\")\nplt.xlabel(\"Waiting Time(s)\")\nplt.ylabel(\"Degree\")\nplt.show()`
+  }
 ];
+
 
 // ====== 要素参照 ======
 const els={lessonSel:document.getElementById('lessonSel'),fontRange:document.getElementById('fontRange'),student:document.getElementById('student'),gutter:document.getElementById('gutter'),editor:document.getElementById('editor'),ref:document.getElementById('ref'),refWrap:document.getElementById('refWrap'),issueList:document.getElementById('issueList'),listBody:document.getElementById('listBody'),checkBtn:document.getElementById('checkBtn')};
